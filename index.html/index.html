@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+
+    <style>
+
+        /* تنظیمات کلی */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0B1120;
+            color: #F1F5F9;
+            font-family: Arial, sans-serif;
+            padding: 20px 8%;
+        }
+
+        /* هدر */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #1E293B;
+        }
+
+        header h2 {
+            color: #60A5FA;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #CBD5E1;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #60A5FA;
+        }
+
+        #language-btn {
+            background-color: #2563EB;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #language-btn:hover {
+            background-color: #1D4ED8;
+            box-shadow: 0 0 15px #2563EB55;
+        }
+
+        /* بخش های اصلی */
+
+        main {
+            width: 100%;
+        }
+
+        section {
+            min-height: 100vh;
+            width: 100%;
+            padding: 60px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            scroll-margin-top: 20px;
+        }
+
+        /* صفحه اصلی */
+
+        .home {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .home-text {
+            flex: 1;
+        }
+
+        .home-text h1 {
+            font-size: 38px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .home-text h2 {
+            color: #60A5FA;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .home-text p {
+            color: #94A3B8;
+            font-size: 17px;
+            line-height: 2.2;
+            margin-bottom: 30px;
+        }
+
+        .home-text a {
+            display: inline-block;
+            background-color: #2563EB;
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .home-text a:hover {
+            background-color: #1D4ED8;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 25px #2563EB40;
+        }
+
+        .home img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #3B82F6;
+            box-shadow: 0 0 35px #2563EB30;
+        }
+
+        /* ظاهر بخش ها */
+
+        #about,
+        #skills,
+        #projects,
+        #contact {
+            background-color: #111B2E;
+            border: 1px solid #1E293B;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        section h2 {
+            color: #60A5FA;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        /* درباره من */
+
+        #about p {
+            color: #CBD5E1;
+            font-size: 17px;
+            line-height: 2.5;
+            margin-bottom: 20px;
+        }
+
+        /* مهارت ها */
+
+        .skills-container {
+            width: 100%;
+        }
+
+        .skill {
+            margin-bottom: 35px;
+        }
+
+        .skill p {
+            color: #E2E8F0;
+            margin-bottom: 12px;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 12px;
+            background-color: #1E293B;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #2563EB, #60A5FA);
+            border-radius: 20px;
+        }
+
+        /* پروژه ها */
+
+        .project {
+            background-color: #0B1120;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #1E293B;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            border-color: #3B82F6;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px #2563EB15;
+        }
+
+        .project h3 {
+            color: #60A5FA;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .project p {
+            color: #94A3B8;
+            line-height: 2.2;
+        }
+
+        /* ارتباط با من */
+
+        #contact p {
+            color: #CBD5E1;
+            line-height: 2.5;
+            margin-bottom: 20px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .email-btn {
+            background-color: #2563EB;
+            color: white;
+        }
+
+        .email-btn:hover {
+            background-color: #1D4ED8;
+            transform: translateY(-3px);
+        }
+
+        .github-btn {
+            background-color: #1E293B;
+            color: white;
+            border: 1px solid #334155;
+        }
+
+        .github-btn:hover {
+            background-color: #334155;
+            transform: translateY(-3px);
+        }
+
+        .instagram-btn {
+            background-color: #1E293B;
+            color: white;
+            border: 1px solid #334155;
+        }
+
+        .instagram-btn:hover {
+            background-color: #334155;
+            transform: translateY(-3px);
+        }
+
+        /* فوتر */
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #64748B;
+            border-top: 1px solid #1E293B;
+            margin-top: 20px;
+        }
+
+        /* موبایل */
+
+        @media (max-width: 768px) {
+
+            body {
+                padding: 15px 5%;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            section {
+                padding: 35px 20px;
+            }
+
+            .home {
+                flex-direction: column;
+                text-align: center;
+                gap: 35px;
+            }
+
+            .home img {
+                width: 220px;
+                height: 220px;
+            }
+
+            .home-text h1 {
+                font-size: 28px;
+            }
+
+            .home-text h2 {
+                font-size: 23px;
+            }
+
+            section h2 {
+                font-size: 27px;
+            }
+
+            #about p {
+                font-size: 15px;
+            }
+
+            .project {
+                padding: 20px;
+            }
+
+            .contact-buttons {
+                justify-content: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h2>MyPortfolio</h2>
+
+        <button id="language-btn">English</button>
+
+        <nav>
+
+            <a href="#home"
+               data-fa="خانه"
+               data-en="Home">خانه</a>
+
+            <a href="#about"
+               data-fa="درباره من"
+               data-en="About Me">درباره من</a>
+
+            <a href="#skills"
+               data-fa="مهارت ها"
+               data-en="My Skills">مهارت ها</a>
+
+            <a href="#projects"
+               data-fa="پروژه ها"
+               data-en="Projects">پروژه ها</a>
+
+            <a href="#contact"
+               data-fa="ارتباط با من"
+               data-en="Contact Me">ارتباط با من</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main -->
+
+    <main>
+
+
+        <!-- Home -->
+
+        <section class="home" id="home">
+
+            <div class="home-text">
+
+                <h1
+                    data-fa="سلام، من سید امیرمحمد میرهاشمی هستم"
+                    data-en="Hello, I'm Seyed Amirmohammad Mirhashemi">
+
+                    سلام، من سید امیرمحمد میرهاشمی هستم
+
+                </h1>
+
+                <h2
+                    data-fa="توسعه دهنده وب"
+                    data-en="Web Developer">
+
+                    توسعه دهنده وب
+
+                </h2>
+
+                <p
+                    data-fa="من به طراحی و برنامه نویسی وب علاقه دارم و در حال یادگیری و پیشرفت در دنیای توسعه وب هستم."
+                    data-en="I'm passionate about web design and programming, and I'm continuously learning and improving my skills in web development.">
+
+                    من به طراحی و برنامه نویسی وب علاقه دارم و در حال یادگیری و پیشرفت در دنیای توسعه وب هستم.
+
+                </p>
+
+                <a href="#projects"
+                   data-fa="مشاهده پروژه ها"
+                   data-en="View My Projects">
+
+                    مشاهده پروژه ها
+
+                </a>
+
+            </div>
+
+
+            <img src="../picture/file_00000000d8f071f497718381de8b9099.jpg" alt="Profile Picture">
+
+        </section>
+
+
+        <!-- About -->
+
+        <section id="about">
+
+            <h2
+                data-fa="درباره من"
+                data-en="About Me">
+
+                درباره من
+
+            </h2>
+
+            <p
+                data-fa="من یک علاقه مند به دنیای برنامه نویسی و توسعه وب هستم. از زمانی که با کدنویسی آشنا شدم، علاقه زیادی به ساخت وب سایت های زیبا و کاربردی پیدا کردم."
+                data-en="I'm passionate about programming and web development. Since I started learning to code, I've become interested in creating beautiful and useful websites.">
+
+                من یک علاقه مند به دنیای برنامه نویسی و توسعه وب هستم. از زمانی که با کدنویسی آشنا شدم، علاقه زیادی به ساخت وب سایت های زیبا و کاربردی پیدا کردم.
+
+            </p>
+
+            <p
+                data-fa="در حال حاضر در زمینه HTML، CSS و JavaScript فعالیت می کنم و تلاش می کنم مهارت های خودم را با تمرین و ساخت پروژه های مختلف افزایش دهم."
+                data-en="I'm currently working with HTML, CSS, and JavaScript, and I'm improving my skills by practicing and building different projects.">
+
+                در حال حاضر در زمینه HTML، CSS و JavaScript فعالیت می کنم و تلاش می کنم مهارت های خودم را با تمرین و ساخت پروژه های مختلف افزایش دهم.
+
+            </p>
+
+            <p
+                data-fa="هدف من تبدیل شدن به یک توسعه دهنده وب حرفه ای، ساخت پروژه های خلاقانه و یادگیری تکنولوژی های جدید در این مسیر است."
+                data-en="My goal is to become a professional web developer, create innovative projects, and learn new technologies along the way.">
+
+                هدف من تبدیل شدن به یک توسعه دهنده وب حرفه ای، ساخت پروژه های خلاقانه و یادگیری تکنولوژی های جدید در این مسیر است.
+
+            </p>
+
+        </section>
+
+
+        <!-- Skills -->
+
+        <section id="skills">
+
+            <h2
+                data-fa="مهارت های من"
+                data-en="My Skills">
+
+                مهارت های من
+
+            </h2>
+
+            <div class="skills-container">
+
+
+                <div class="skill">
+
+                    <p>HTML</p>
+
+                    <div class="skill-bar">
+
+                        <div class="skill-progress"
+                             style="width: 100%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <p>CSS</p>
+
+                    <div class="skill-bar">
+
+                        <div class="skill-progress"
+                             style="width: 80%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <p>JavaScript</p>
+
+                    <div class="skill-bar">
+
+                        <div class="skill-progress"
+                             style="width: 65%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- Projects -->
+
+        <section id="projects">
+
+            <h2
+                data-fa="پروژه های من"
+                data-en="My Projects">
+
+                پروژه های من
+
+            </h2>
+
+
+            <div class="project">
+
+                <h3
+                    data-fa="پروژه اول"
+                    data-en="Personal Website">
+
+                    پروژه اول
+
+                </h3>
+
+                <p
+                    data-fa="یک وب سایت شخصی با استفاده از HTML و CSS طراحی کردم که شامل ساختار صفحات و طراحی ظاهری می باشد."
+                    data-en="I created a personal website using HTML and CSS, focusing on page structure and visual design.">
+
+                    یک وب سایت شخصی با استفاده از HTML و CSS طراحی کردم که شامل ساختار صفحات و طراحی ظاهری می باشد.
+
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <h3
+                    data-fa="پروژه دوم"
+                    data-en="Interactive Website">
+
+                    پروژه دوم
+
+                </h3>
+
+                <p
+                    data-fa="در این پروژه از JavaScript برای ایجاد تعامل با کاربر و اضافه کردن امکانات مختلف به صفحه استفاده کردم."
+                    data-en="In this project, I used JavaScript to make the website interactive and add different features.">
+
+                    در این پروژه از JavaScript برای ایجاد تعامل با کاربر و اضافه کردن امکانات مختلف به صفحه استفاده کردم.
+
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <h3
+                    data-fa="پروژه سوم"
+                    data-en="Portfolio Website">
+
+                    پروژه سوم
+
+                </h3>
+
+                <p
+                    data-fa="این پروژه یک صفحه شخصی است که با هدف معرفی مهارت ها، پروژه ها و ارتباط با من طراحی شده است."
+                    data-en="This portfolio website is designed to showcase my skills, projects, and contact information.">
+
+                    این پروژه یک صفحه شخصی است که با هدف معرفی مهارت ها، پروژه ها و ارتباط با من طراحی شده است.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact -->
+
+        <section id="contact">
+
+            <h2
+                data-fa="ارتباط با من"
+                data-en="Contact Me">
+
+                ارتباط با من
+
+            </h2>
+
+            <p
+                data-fa="برای ارتباط، همکاری یا آشنایی بیشتر با پروژه های من، می توانید از طریق راه های زیر با من در ارتباط باشید."
+                data-en="Feel free to contact me for collaboration, questions, or to learn more about my projects.">
+
+                برای ارتباط، همکاری یا آشنایی بیشتر با پروژه های من، می توانید از طریق راه های زیر با من در ارتباط باشید.
+
+            </p>
+
+
+            <div class="contact-buttons">
+
+
+                <!-- Email -->
+
+                <a class="contact-btn email-btn"
+                   href="mailto:amirmohammadmirhshemi2007@gmail.com?subject=Portfolio%20Contact">
+
+                    <span
+                        data-fa="ارسال ایمیل"
+                        data-en="Send Me an Email">
+
+                        ارسال ایمیل
+
+                    </span>
+
+                </a>
+
+
+                <!-- GitHub -->
+
+                <a class="contact-btn github-btn"
+                   href="https://github.com/YOUR_USERNAME"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <span
+                        data-fa="گیت هاب من"
+                        data-en="My GitHub">
+
+                        گیت هاب من
+
+                    </span>
+
+                </a>
+
+
+                <!-- Instagram -->
+
+                <a class="contact-btn instagram-btn"
+                   href="https://instagram.com/seyed-amir-2006"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <span
+                        data-fa="اینستاگرام من"
+                        data-en="My Instagram">
+
+                        اینستاگرام من
+
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p
+            data-fa="تمامی حقوق محفوظ است | طراحی شده توسط امیرمحمد"
+            data-en="All rights reserved | Designed by Amirmohammad">
+
+            تمامی حقوق محفوظ است | طراحی شده توسط امیرمحمد
+
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const languageBtn = document.getElementById("language-btn");
+
+        let currentLanguage = "fa";
+
+
+        languageBtn.addEventListener("click", function () {
+
+            const elements = document.querySelectorAll("[data-fa]");
+
+
+            if (currentLanguage === "fa") {
+
+                elements.forEach(function (element) {
+
+                    element.textContent = element.dataset.en;
+
+                });
+
+                document.documentElement.lang = "en";
+
+                document.documentElement.dir = "ltr";
+
+                languageBtn.textContent = "فارسی";
+
+                currentLanguage = "en";
+
+            } else {
+
+                elements.forEach(function (element) {
+
+                    element.textContent = element.dataset.fa;
+
+                });
+
+                document.documentElement.lang = "fa";
+
+                document.documentElement.dir = "rtl";
+
+                languageBtn.textContent = "English";
+
+                currentLanguage = "fa";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+
